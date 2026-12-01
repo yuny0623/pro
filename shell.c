@@ -1,6 +1,12 @@
 #include<stdio.h>  // getline 
-#include<stdlib.h> // exit, EXIT_FAILURE
+#include<stdlib.h> // EXIT_SUCCESS, EXIT_FAILURE
 #include<string.h> // strtok 
+#include<sys/types.h> // pid_t 
+#include<sys/wait.h> // waitpid() 
+#include<errno.h> // errno, EINTR 
+#include<unistd.h> // fork(), execvp(), _exit() 
+
+#include "commands/commander.h"
 
 int MAX_INPUT_SIZE = 64; 
 
@@ -28,7 +34,7 @@ int main(int argc, char* argv[]) {
 		} 
 
 		char* commands[MAX_INPUT_SIZE]; 
-		char* token = strtok(input, " "); 
+		char* token = strtok(input, " \t\n"); // 공백, 스페이스, 줄바꿈 모두 delimiter로 삼도록 처리  
 		
 		int i = 0; 
 		commands[i++] = token; 
@@ -47,10 +53,17 @@ int main(int argc, char* argv[]) {
 				break; 
 			}
 			printf("i: %d, token: %s\n", i, token);  
-			if (token != NULL && strcmp(token, "exit") == 0) {
-				printf("gentle exit");
+			if (token != NULL && (strcmp(token, "exit") == 0)) {
+				printf("gentle exit\n");
 				exit(EXIT_SUCCESS); 
 			}
+		}
+
+		// 명령어 핸들링
+		int ret = execute_command(commands); 
+		if (ret == -1){
+			printf("ERROR: execute_command\n");
+			exit(EXIT_FAILURE); 
 		}
 	}
 
