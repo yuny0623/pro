@@ -7,7 +7,7 @@
 #include<unistd.h> // fork(), execvp(), _exit() 
 
 #include "sh_collor.h"
-#include "commands/commander.h"
+#include "commander.h"
 
 int MAX_INPUT_SIZE = 64; 
 
@@ -41,7 +41,7 @@ int main(int argc, char* argv[]) {
 		commands[i++] = token; 
 		while (token != NULL) {
 			printf("token: %s\n", token); 
-			token = strtok(NULL, " "); 
+			token = strtok(NULL, " \t\n"); 
 			commands[i++] = token;  
 		}
 

@@ -8,6 +8,7 @@
 #define BUFFER_SIZE 4096 
 
 int cat(const char* filename) { 
+	printf("cat: %s\n", filename); 
 	if (filename == NULL){
 		printf("ERROR: no file: %s\n", filename); 
 		return -1; 
