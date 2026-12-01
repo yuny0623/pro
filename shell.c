@@ -6,6 +6,7 @@
 #include<errno.h> // errno, EINTR 
 #include<unistd.h> // fork(), execvp(), _exit() 
 
+#include "sh_collor.h"
 #include "commands/commander.h"
 
 int MAX_INPUT_SIZE = 64; 
@@ -15,7 +16,7 @@ int main(int argc, char* argv[]) {
 	printf("%s\n", argv[0]); 
 
 	while(1) {
-		printf("boyshell>>");
+		printf(COLOR_BLUE "boyshell" COLOR_GREEN ">> " COLOR_RESET);
 		fflush(stdout); // flush shell name fast  
 		
 		char* input = NULL;
