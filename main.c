@@ -1,0 +1,59 @@
+#include<stdio.h>  // getline 
+#include<stdlib.h> // exit, EXIT_FAILURE
+#include<string.h> // strtok 
+
+int MAX_INPUT_SIZE = 64; 
+
+int main(int argc, char* argv[]) {
+	printf("%d\n", argc);
+	printf("%s\n", argv[0]); 
+
+	while(1) {
+		printf("boyshell>>");
+		fflush(stdout); // flush shell name fast  
+		
+		char* input = NULL;
+		size_t len = 0; 
+		ssize_t nread = getline(&input, &len, stdin); // stdin == FILE stream
+		if (nread == -1) {
+			printf("ERROR: something went wrong\n");
+			exit(EXIT_FAILURE); 
+		}
+
+		printf("nread: %ld\n", nread); // ssize_it should print with %ld
+
+	       	if (input == NULL) {
+			printf("Error: something went wrong\n");
+			exit(EXIT_FAILURE); 
+		} 
+
+		char* commands[MAX_INPUT_SIZE]; 
+		char* token = strtok(input, " "); 
+		
+		int i = 0; 
+		commands[i++] = token; 
+		while (token != NULL) {
+			printf("token: %s\n", token); 
+			token = strtok(NULL, " "); 
+			commands[i++] = token;  
+		}
+
+		printf("finish strtok\n"); 
+
+
+		for(int i = 0; i < MAX_INPUT_SIZE; i++){
+			char* token = commands[i]; 
+			if (token == NULL) {
+				break; 
+			}
+			printf("i: %d, token: %s\n", i, token);  
+			if (token != NULL && strcmp(token, "exit") == 0) {
+				printf("gentle exit");
+				exit(EXIT_SUCCESS); 
+			}
+		}
+	}
+
+	printf("exit here\n"); 
+	return 0; 
+}
