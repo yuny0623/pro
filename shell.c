@@ -1,4 +1,4 @@
-#include<stdio.h>  // getline 
+#include<stdio.h>  // getline, fflush() 
 #include<stdlib.h> // EXIT_SUCCESS, EXIT_FAILURE
 #include<string.h> // strtok 
 #include<sys/types.h> // pid_t 
@@ -23,12 +23,16 @@ int main(int argc, char* argv[]) {
 
 	log_info("start shell"); 
 
+	char* input = NULL; 
 	while(1) {
-		const char* cwd = get_cwd(); 
+		char* cwd = cwd(); 
+		if (cwd == NULL) {
+			cwd = "XXX"; 
+		}
 		printf(COLOR_BLUE "boyshell#!(>_<)!#" COLOR_CYAN "%s" COLOR_GREEN ">> " COLOR_RESET, cwd);
 		fflush(stdout); // flush shell name fast  
-		
-		char* input = NULL;
+		free(cwd); 
+
 		size_t len = 0; 
 		ssize_t nread = getline(&input, &len, stdin); // stdin == FILE stream
 		if (nread == -1) {
@@ -76,6 +80,7 @@ int main(int argc, char* argv[]) {
 		}
 	}
 
-	printf("exit here\n"); 
+	free(input); 
+	log_info("exit shell"); 
 	return 0; 
 }
