@@ -1,6 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h> // malloc 
-#include<dirent.h> // opendir, readdir, closedir 
+#include<dirent.h> // opendir, readdir, closedir, DT_REG, DT_DIR, DT_LINK...  
 #include<limits.h> // UCHAR_MAX 
 #include<stdbool.h> // bool 타입을 사용하기 위해서 
 #include<string.h> // strlen 
@@ -89,6 +89,20 @@ bool has_option(const LsOption* options, size_t length, LsOption option) {
 	return false; 
 }
 
+// dirent 파일 타입에 따라 어떤 파일인지 분기 
+static const char* get_file_type(int type) {
+	switch(type) {
+		case DT_REG: return "file"; 
+		case DT_DIR: return "directory"; 
+		case DT_LNK: return "symlink"; 
+		case DT_FIFO: return "fifo"; 
+		case DT_CHR: return "char device"; 
+		case DT_BLK: return "block device"; 
+		case DT_SOCK: return "socket"; 
+		default: return "unknown"; 
+	}
+}
+
 int ls(const char* option) {
 	printf("ls option: %s\n", option); 
 	if (option != NULL) {
@@ -151,6 +165,15 @@ int ls(const char* option) {
 		return -1; 
 	}
 
+	if (has_option(options, count, LS_LIST)) {
+		printf("%-5s %-12s %-12s %-12s %-8s %s\n", 
+				"INDEX", 
+				"INODE", 
+				"FTYPE", 
+				"TYPE", 
+				"HIDDEN", 
+				"NAME"); 
+	}
 	// 파일 정보 모두 출력  
 	for (size_t i = 0; i < file_count; i++) {
 		LsFileInfo inf = fileinf[i];
@@ -158,8 +181,13 @@ int ls(const char* option) {
 			printf("%s ", inf.name); 
 		} else {
 			// unsigned long ->%lu 
-			printf("[%ld] ino: %lu, type: %d, name: %s, hidden: %d\n", 
-		     	i, inf.ino, inf.type, inf.name, inf.isHidden); 
+			printf("%-5zu %-12lu %-12s %-12d %-8s %s\n",
+					i,
+					inf.ino,
+					get_file_type(inf.type), 
+					inf.type, 
+					inf.isHidden ? "yes" : "no", 
+					inf.name); 
 		}
 	}
 
