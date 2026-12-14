@@ -1,6 +1,6 @@
 #ifndef CWD_H
 #define CWD_H 
 
-char* cwd(); 
+char* get_cwd(); 
 
 #endif 

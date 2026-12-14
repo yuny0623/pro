@@ -13,23 +13,14 @@
 
 int MAX_INPUT_SIZE = 64; 
 
-int main(int argc, char* argv[]) {
-	printf("%d\n", argc);
-	printf("%s\n", argv[0]); 
-
-	// 전역 로거 초기화 
-	logger_init(); 
-	atexit(logger_close);
-
-	log_info("start shell"); 
-
+void shell_run() {
 	char* input = NULL; 
 	while(1) {
-		char* cwd = cwd(); 
+		char* cwd = get_cwd(); 
 		if (cwd == NULL) {
 			cwd = "XXX"; 
 		}
-		printf(COLOR_BLUE "boyshell#!(>_<)!#" COLOR_CYAN "%s" COLOR_GREEN ">> " COLOR_RESET, cwd);
+		printf(COLOR_BLUE "boyshell" COLOR_MAGENTA "#!(>_<)!#" COLOR_CYAN "%s" COLOR_GREEN ">> " COLOR_RESET, cwd);
 		fflush(stdout); // flush shell name fast  
 		free(cwd); 
 
@@ -80,7 +71,5 @@ int main(int argc, char* argv[]) {
 		}
 	}
 
-	free(input); 
-	log_info("exit shell"); 
-	return 0; 
+	free(input);   
 }
