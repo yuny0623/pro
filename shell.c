@@ -8,6 +8,8 @@
 
 #include "sh_collor.h"
 #include "commander.h"
+#include "logger.h"
+#include "cwd.h"
 
 int MAX_INPUT_SIZE = 64; 
 
@@ -15,8 +17,15 @@ int main(int argc, char* argv[]) {
 	printf("%d\n", argc);
 	printf("%s\n", argv[0]); 
 
+	// 전역 로거 초기화 
+	logger_init(); 
+	atexit(logger_close);
+
+	log_info("start shell"); 
+
 	while(1) {
-		printf(COLOR_BLUE "boyshell" COLOR_GREEN ">> " COLOR_RESET);
+		const char* cwd = get_cwd(); 
+		printf(COLOR_BLUE "boyshell#!(>_<)!#" COLOR_CYAN "%s" COLOR_GREEN ">> " COLOR_RESET, cwd);
 		fflush(stdout); // flush shell name fast  
 		
 		char* input = NULL;

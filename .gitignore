@@ -43,7 +43,12 @@
 /myshell
 /main
 /shell
-/lcshell  
+/lcshell
+
+# Log files 
+boyshell_history 
+history 
+  
 
 # Debug files
 *.dSYM/
