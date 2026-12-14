@@ -41,7 +41,9 @@
 *.hex
 /boyshell
 /myshell
-/main 
+/main
+/shell
+/lcshell  
 
 # Debug files
 *.dSYM/

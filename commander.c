@@ -28,8 +28,15 @@ Command parse_command(const char* command){
 		return CMD_UNKNOWN; 
 }
 
+void test_print_argv(char* argv[]) {
+	for(size_t i = 0; argv[i] != NULL; i++) {
+		printf("[%ld] argv: %s \n", i, argv[i]); 
+	}
+}
+
 int execute_command(char* argv[]) {
 	printf("execute_command\n"); 
+	test_print_argv(argv);
 
 	char* command = argv[0];
 	printf("execute this command: %s\n", command); 
@@ -42,7 +49,7 @@ int execute_command(char* argv[]) {
 			cat(argv[1]); 
 			break; 
 		case CMD_LS:
-			ls(); // ls는 현재 경로의 파일을 보여주므로 인자 필요 없음 
+			ls(argv[1]);
 			break; 
 		case CMD_ECHO: 
 			echo(argv[1]); 

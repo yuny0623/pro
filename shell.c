@@ -47,7 +47,6 @@ int main(int argc, char* argv[]) {
 
 		printf("finish strtok\n"); 
 
-
 		for(int i = 0; i < MAX_INPUT_SIZE; i++){
 			char* token = commands[i]; 
 			if (token == NULL) {
