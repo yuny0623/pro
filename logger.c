@@ -12,6 +12,27 @@
 #define LOGGER_FILE "./boyshell_history" 
 #define LOGGER_FLUSH_THRESHOLD 100 
 
+/*
+ * TODO 추후에 이곳에서 user space buffering을 구현하여 syscall을 줄일 수 있도록 개선합니다. 
+ *
+ * 관련 Topic: Linux Buffered I/O와 데이터 영속성(Durability)
+ *
+ * write() 성공은 요청한 데이터가 커널에 전달되었음을 의미하며,
+ * 물리적인 저장 장치에 기록되었음을 보장하지 않는다.
+ *
+ * 커널은 변경된 데이터를 Page Cache의 Dirty Page로 관리하고
+ * 이후 Write-back을 통해 저장 장치에 반영할 수 있다.
+ *
+ * 이 과정에서 발생한 I/O 오류나 디스크 공간 부족은
+ * 이후 write(), fsync(), close() 시점에 보고될 수 있다.
+ *
+ * 따라서 close()의 반환값도 검사해야 하며,
+ * 데이터 영속성이 필요한 경우 close() 이전에 fsync()를 수행한다.
+ *
+ * Linux에서는 close() 실패 시 fd가 이미 해제되었을 수 있으므로
+ * 무조건 재시도하지 않는다.
+ */
+
 // 에러 레벨 정의 
 typedef enum { 
 	DEBUG,
