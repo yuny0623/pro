@@ -5,6 +5,7 @@
 #include "cat.h"
 #include "ls.h"
 #include "echo.h"
+#include "cp.h"
 
 // 명령어를 enum 정의 해두고 사용 
 typedef enum {
@@ -12,6 +13,7 @@ typedef enum {
 	CMD_CAT,
 	CMD_LS, 
 	CMD_ECHO,
+	CMD_CP, 
 	CMD_EXIT
 } Command; 
 
@@ -22,6 +24,8 @@ Command parse_command(const char* command){
 		return CMD_LS; 
 	if (strcmp(command, "echo") == 0)
 		return CMD_ECHO;  	
+	if (strcmp(command, "cp") == 0) 
+		return CMD_CP; 
 	if (strcmp(command, "exit") == 0) 
 		return CMD_EXIT;
 	else 
@@ -50,6 +54,9 @@ int execute_command(char* argv[]) {
 			break; 
 		case CMD_LS:
 			ls(argv[1]);
+			break; 
+		case CMD_CP:
+			copy(argv[1], argv[2]); 
 			break; 
 		case CMD_ECHO: 
 			echo(argv[1]); 
