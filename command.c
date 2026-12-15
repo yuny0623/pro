@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<string.h> // strcmp 
 
-#include "commander.h" 
+#include "command.h" 
 #include "cat.h"
 #include "ls.h"
 #include "echo.h"
@@ -11,7 +11,7 @@ typedef enum {
 	CMD_UNKNOWN, 
 	CMD_CAT,
 	CMD_LS, 
-	CMD_ECHO, 
+	CMD_ECHO,
 	CMD_EXIT
 } Command; 
 
@@ -21,7 +21,7 @@ Command parse_command(const char* command){
 	if (strcmp(command, "ls") == 0) 
 		return CMD_LS; 
 	if (strcmp(command, "echo") == 0)
-		return CMD_ECHO; 
+		return CMD_ECHO;  	
 	if (strcmp(command, "exit") == 0) 
 		return CMD_EXIT;
 	else 

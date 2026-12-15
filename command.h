@@ -1,5 +1,5 @@
-#ifndef COMMANDER_H
-#define COMMANDER_H 
+#ifndef COMMAND_H
+#define COMMAND_H 
 
 int execute_command(char* argv[]);
 
